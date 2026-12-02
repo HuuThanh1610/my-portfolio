@@ -114,6 +114,8 @@
 
   .serif-italic {
     font-family: var(--font-serif);
+    font-size: 1.18em;
+    line-height: 0.95;
     @apply italic font-normal text-gold;
   }
 

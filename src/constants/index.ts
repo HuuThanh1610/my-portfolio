@@ -138,7 +138,7 @@ export const PROCESS = [
 
 export const CONTACT = {
   headingLead: "Let's talk",
-  headingAccent: 'soon.',
+  headingAccent: 'anytime.',
   body: 'Open to software roles & collaborations. If you have an opportunity — or just want to connect — send a short message.',
   badges: ['Open to opportunities', 'Fresher / Junior', 'Ho Chi Minh'],
   email: 'nghuuthanh004@gmail.com',

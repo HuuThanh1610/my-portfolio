@@ -145,9 +145,11 @@ export default function Contribution() {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h2 className="display text-[1.65rem] leading-tight sm:text-3xl md:text-4xl">
+            <h2 className="display text-[1.65rem] uppercase leading-tight sm:text-3xl md:text-4xl">
               {CONTRIBUTION.titleLead}{' '}
-              <span className="serif-italic normal-case">{CONTRIBUTION.titleAccent}</span>
+              <span className="serif-italic inline-block align-baseline normal-case">
+                {CONTRIBUTION.titleAccent}
+              </span>
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted">{CONTRIBUTION.body}</p>
           </div>
