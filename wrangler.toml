@@ -1,0 +1,7 @@
+name = "thanhnnh-portfolio"
+compatibility_date = "2025-12-01"
+
+# Serve the Vite production build as Workers Static Assets (SPA).
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
