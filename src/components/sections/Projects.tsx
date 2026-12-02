@@ -1,27 +1,62 @@
-import { PROJECTS } from '@/constants'
+import { useMemo, useState } from 'react'
+import { PROJECT_TECH_FILTERS, PROJECTS } from '@/constants'
 
 export default function Projects() {
-  return (
-    <section id="projects" className="section-pad">
-      <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-neon-purple">
-        My work
-      </p>
-      <h2 className="font-display text-4xl font-bold md:text-5xl">Projects</h2>
-      <p className="mt-5 max-w-2xl text-muted">
-        Selected builds that mix product UI, motion, and interactive 3D.
-      </p>
+  const [filter, setFilter] = useState<(typeof PROJECT_TECH_FILTERS)[number]>('All')
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {PROJECTS.map((project) => (
-          <article
-            key={project.name}
-            className="group overflow-hidden rounded-2xl border border-white/8 bg-panel/80 transition hover:border-neon-purple/40 hover:shadow-[0_0_40px_rgba(124,58,237,0.15)]"
-          >
-            <div className="relative h-40 bg-gradient-to-br from-neon-violet/30 via-ink-soft to-neon-cyan/20">
-              <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:24px_24px]" />
+  const visible = useMemo(
+    () =>
+      filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.tags.includes(filter)),
+    [filter],
+  )
+
+  return (
+    <section id="projects" className="section-y">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="display text-[1.85rem] uppercase leading-tight sm:text-4xl md:text-5xl">
+            Selected work.{' '}
+            <span className="serif-italic normal-case">Built to last.</span>
+          </h2>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {PROJECT_TECH_FILTERS.map((tech) => {
+            const active = filter === tech
+            return (
+              <button
+                key={tech}
+                type="button"
+                onClick={() => setFilter(tech)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  active
+                    ? 'bg-white text-ink'
+                    : 'border border-white/10 text-muted hover:text-white'
+                }`}
+              >
+                {tech}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {visible.map((project, index) => (
+          <article key={project.name} className="panel group overflow-hidden">
+            <div
+              className={`relative h-48 ${
+                index % 3 === 0
+                  ? 'bg-gradient-to-br from-[#2a2118] via-panel to-[#1a2a22]'
+                  : index % 3 === 1
+                    ? 'bg-gradient-to-br from-[#1a1f2a] via-panel to-[#2a1f18]'
+                    : 'bg-gradient-to-br from-[#221a2a] via-panel to-[#1a2218]'
+              }`}
+            >
+              <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] [background-size:22px_22px]" />
+              <span className="absolute left-4 top-4 pill">{project.tags[0]}</span>
             </div>
             <div className="p-5">
-              <h3 className="font-display text-xl font-semibold group-hover:text-neon-cyan">
+              <h3 className="display text-2xl uppercase tracking-tight group-hover:text-accent">
                 {project.name}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
@@ -29,9 +64,9 @@ export default function Projects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-neon-purple"
+                    className="rounded-full border border-white/8 px-2.5 py-1 text-[11px] text-muted"
                   >
-                    #{tag}
+                    {tag}
                   </span>
                 ))}
               </div>

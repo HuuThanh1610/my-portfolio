@@ -1,49 +1,22 @@
 # my-portfolio
 
-Personal **3D Developer Portfolio** built with React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, Tailwind CSS, and Lucide React.
+Personal portfolio inspired by a dark editorial / Portnexa-style layout:
 
-Inspired by a dark neon isometric desk aesthetic — charcoal surfaces, purple/cyan emissive accents, and soft contact shadows.
+- Floating vertical dock
+- Bold display typography + italic serif accents
+- Film grain, orange accents, contribution graph
+- Interactive MacBook desk scene (coffee + wired headphones) via React Three Fiber
 
 ## Stack
 
-- React + TypeScript + Vite
-- Three.js / `@react-three/fiber` / `@react-three/drei`
-- GSAP (+ ScrollTrigger)
-- Tailwind CSS v4
-- Lucide React
+React · TypeScript · Vite · Three.js · R3F · Drei · GSAP · Tailwind CSS · Lucide
 
-## Project structure
-
-```text
-src/
-  components/
-    canvas/      # R3F 3D scene (desk workspace)
-    sections/    # Page sections
-    ui/          # Navbar, Footer
-  constants/     # Content & navigation data
-  hooks/
-  assets/
-```
-
-## Getting started
+## Scripts
 
 ```bash
 npm install
 npm run dev
+npm run build
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
-
-## Scripts
-
-| Command           | Description              |
-| ----------------- | ------------------------ |
-| `npm run dev`     | Start development server |
-| `npm run build`   | Production build         |
-| `npm run preview` | Preview production build |
-| `npm run lint`    | Run oxlint               |
-
-## Notes
-
-- Content lives in `src/constants/index.ts` — update name, experience, projects, and contact links there.
-- Deployment and custom domain are intentionally not configured yet.
+Content lives in `src/constants/index.ts`.

@@ -1,111 +1,164 @@
-export const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'tech', label: 'Tech' },
-  { id: 'contact', label: 'Contact' },
+export const SITE = {
+  brand: 'Thành',
+  logoLetter: 'T',
+  available: 'Open to software roles & projects',
+  tagline: 'Thoughtful software. Carefully crafted code.',
+}
+
+export const DOCK_LINKS = [
+  { id: 'hero', label: 'Home', icon: 'home' },
+  { id: 'about', label: 'About', icon: 'user' },
+  { id: 'work', label: 'Work', icon: 'code' },
+  { id: 'projects', label: 'Projects', icon: 'briefcase' },
+  { id: 'process', label: 'Process', icon: 'sparkles' },
+  { id: 'contact', label: 'Contact', icon: 'mail' },
 ] as const
 
 export const HERO = {
-  name: 'Thành',
-  role: 'Software Engineer',
-  title: '3D Dev Portfolio',
-  subtitle: 'with ReactJS & ThreeJS',
-  tagline:
-    'Building immersive web experiences with React, Three.js, and motion-driven interfaces.',
+  headlineTop: 'Software',
+  headlineBottom: 'Developer',
+  line2: 'Happy code, happy life',
+  aside: 'Curious by default. Reliable in production.',
+  bubbleLead: 'Good code.',
+  bubbleStrong: 'Great systems.',
+  hello: 'Hello, internet!',
+  identity: 'Nguyen Huu Thanh',
+  body: 'I turn ideas into reliable software and thoughtful digital systems. Built with care. Made to scale a little better every day.',
 }
 
-export const ABOUT = {
-  heading: 'Overview',
-  body: `I'm a software engineer focused on polished product UI and interactive web experiences.
-  I enjoy turning ideas into performant React apps — from clean component systems to
-  GPU-accelerated 3D scenes that feel alive.`,
-  cards: [
-    {
-      title: 'Frontend',
-      description: 'React, TypeScript, and design systems that scale.',
-    },
-    {
-      title: '3D Web',
-      description: 'Three.js / R3F scenes with thoughtful lighting and motion.',
-    },
-    {
-      title: 'Motion',
-      description: 'GSAP-driven storytelling and scroll-based interactions.',
-    },
-    {
-      title: 'Product',
-      description: 'End-to-end features with clear UX and maintainable code.',
-    },
-  ],
+export const WHAT_I_DO = {
+  label: 'What I build',
+  title: 'Reliable systems.',
+  titleLine2: 'Thoughtful engineering.',
+  body: 'Java/Spring Boot apps, REST APIs, and integrations — clean architecture and maintainable code.',
+  cta: 'View selected work',
+  status: 'Available',
+  statusRole: 'Java Backend / Full-Stack',
+  statusBody: 'Open to real products, hard problems, and growing with a collaborative team.',
+  talk: "Let's connect",
 }
-
-export const EXPERIENCES = [
-  {
-    title: 'Software Engineer',
-    company: 'Your Company',
-    date: '2024 — Present',
-    points: [
-      'Shipped production React features with TypeScript and modern tooling.',
-      'Collaborated on product UX, performance, and accessibility.',
-      'Explored immersive UI patterns with WebGL and motion design.',
-    ],
-  },
-  {
-    title: 'Frontend Developer',
-    company: 'Previous Role',
-    date: '2022 — 2024',
-    points: [
-      'Built responsive interfaces and reusable component libraries.',
-      'Improved load performance and interaction polish across key flows.',
-      'Partnered with design to translate visual systems into code.',
-    ],
-  },
-]
-
-export const PROJECTS = [
-  {
-    name: 'Interactive Desk Scene',
-    description:
-      'A stylized isometric workspace rendered with React Three Fiber — neon accents, soft shadows, and scroll-linked motion.',
-    tags: ['Three.js', 'R3F', 'GSAP'],
-    image: null,
-  },
-  {
-    name: 'Product Dashboard',
-    description:
-      'A clean analytics surface with composable charts, keyboard-friendly navigation, and fast client-side filtering.',
-    tags: ['React', 'TypeScript', 'Tailwind'],
-    image: null,
-  },
-  {
-    name: 'Motion Landing System',
-    description:
-      'Reusable landing sections with GSAP timelines, intersection-driven reveals, and accessible reduced-motion fallbacks.',
-    tags: ['GSAP', 'Vite', 'A11y'],
-    image: null,
-  },
-]
 
 export const TECH = [
-  'React',
-  'TypeScript',
-  'Three.js',
-  'R3F',
-  'Drei',
-  'GSAP',
-  'Tailwind',
-  'Vite',
+  'Java',
+  'Spring Boot',
   'Node.js',
+  'TypeScript',
+  'React',
+  'PostgreSQL',
+  'MongoDB',
+  'Redis',
+  'Docker',
   'Git',
 ]
 
+export const ABOUT = {
+  label: 'About me',
+  role: 'Software developer',
+  headline: 'Learning by building.',
+  traits: ['Curious', 'Clear code', 'Coachable'],
+  manifesto: [
+    { text: 'I am a ', strong: false },
+    { text: 'software developer', strong: true },
+    { text: ' focused on ', strong: false },
+    { text: 'learning by building', strong: true },
+    { text: '. I work with ', strong: false },
+    { text: 'APIs, databases, and full-stack features', strong: true },
+    { text: ' — writing ', strong: false },
+    { text: 'clear code', strong: true },
+    { text: ', asking ', strong: false },
+    { text: 'good questions', strong: true },
+    { text: ', and ', strong: false },
+    { text: 'improving with every project', strong: true },
+    { text: '. I also explore practical ways to ', strong: false },
+    { text: 'integrate AI', strong: true },
+    { text: ' where it creates ', strong: false },
+    { text: 'real value', strong: true },
+    { text: '.', strong: false },
+  ] as const,
+}
+
+export const PROJECTS = [
+  {
+    name: 'HSMIBot',
+    description:
+      'Software for a conversational product — service orchestration, auth, and structured APIs connecting clients to AI workflows.',
+    tags: ['Java', 'React', 'PostgreSQL'],
+  },
+  {
+    name: 'Family Finance',
+    description:
+      'Application for household finance: accounts, transactions, permissions, and reporting across a clear domain model.',
+    tags: ['React', 'PostgreSQL', 'Docker'],
+  },
+  {
+    name: 'Service Foundations',
+    description:
+      'Shared engineering patterns for validation, error contracts, logging, and Dockerized deployment-ready services.',
+    tags: ['Docker', 'Java', 'ROS2'],
+  },
+]
+
+/** Featured tech filters only */
+export const PROJECT_TECH_FILTERS = [
+  'All',
+  'Java',
+  'React',
+  'PostgreSQL',
+  'Docker',
+  'ROS2',
+] as const
+
+export const PROCESS = [
+  {
+    step: '01',
+    title: 'Discover',
+    body: 'Understand the problem, who it helps, and the constraints — then define a small, clear success check.',
+  },
+  {
+    step: '02',
+    title: 'Design',
+    body: 'Sketch data flow, main entities, and simple API or module boundaries before writing code.',
+  },
+  {
+    step: '03',
+    title: 'Build',
+    body: 'Implement in small steps with clear commits, keeping the first version intentionally focused.',
+  },
+  {
+    step: '04',
+    title: 'Verify',
+    body: 'Test the happy path and edge cases so the feature behaves as expected before release.',
+  },
+  {
+    step: '05',
+    title: 'Ship & learn',
+    body: 'Deploy, gather feedback, and improve — treating every release as a chance to learn.',
+  },
+]
+
 export const CONTACT = {
-  heading: "Let's build something",
-  body: 'Open to collaborations, frontend roles, and interactive web projects.',
-  email: 'hello@example.com',
-  socials: [
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-  ],
+  headingLead: "Let's talk",
+  headingAccent: 'soon.',
+  body: 'Open to software roles & collaborations. If you have an opportunity — or just want to connect — send a short message.',
+  badges: ['Open to opportunities', 'Fresher / Junior', 'Ho Chi Minh'],
+  email: 'nghuuthanh004@gmail.com',
+  phone: '0346479987',
+  phoneHref: 'tel:+84346479987',
+  location: 'Ho Chi Minh, Viet Nam',
+}
+
+export const GITHUB = {
+  username: 'HuuThanh1610',
+  url: 'https://github.com/HuuThanh1610',
+}
+
+export const LINKEDIN = {
+  label: 'Thanh Nguyen Huu',
+  url: 'https://www.linkedin.com/in/th%C3%A0nh-nguy%E1%BB%85n-h%E1%BB%AFu-4b9375384/',
+}
+
+export const CONTRIBUTION = {
+  titleLead: 'A little progress,',
+  titleAccent: 'every day.',
+  body: 'Consistent shipping — small improvements that compound into reliable software.',
 }
