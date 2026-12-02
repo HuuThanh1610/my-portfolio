@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  --color-ink: #050508;
+  --color-ink-soft: #0d0d14;
+  --color-panel: #15151f;
+  --color-panel-soft: #1c1c28;
+  --color-neon-purple: #9b5cff;
+  --color-neon-violet: #7c3aed;
+  --color-neon-blue: #4cc9f0;
+  --color-neon-cyan: #22d3ee;
+  --color-muted: #9ca3af;
+  --color-text: #f4f4f8;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124, 58, 237, 0.22), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 85% 20%, rgba(76, 201, 240, 0.14), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(155, 92, 255, 0.1), transparent 55%),
+      var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(155, 92, 255, 0.35);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow:
+      0 0 24px rgba(155, 92, 255, 0.45),
+      0 0 48px rgba(76, 201, 240, 0.18);
+  }
+
+  .badge-glow {
+    box-shadow:
+      0 0 0 1px rgba(155, 92, 255, 0.35),
+      0 0 24px rgba(124, 58, 237, 0.35);
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-6xl px-5 py-20 md:px-8 md:py-28;
+  }
+}
