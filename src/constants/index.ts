@@ -1,5 +1,5 @@
 export const SITE = {
-  brand: 'Thành',
+  brand: 'ThanhNH',
   logoLetter: 'T',
   available: 'Open to software roles & projects',
   tagline: 'Thoughtful software. Carefully crafted code.',

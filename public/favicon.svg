@@ -1,4 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="16" fill="#0b0b0b"/>
-  <path d="M20 46V18h14.5c7 0 11.5 3.8 11.5 10.2 0 4.4-2.4 7.6-6.2 9L46 46h-7.2l-5.6-8.2H27V46H20zm7-14.4h6.4c3.2 0 5-1.6 5-4.2s-1.8-4.2-5-4.2H27v8.4z" fill="#ff7a18"/>
+  <!-- face -->
+  <ellipse cx="32" cy="34" rx="18" ry="16" fill="#ff7a18"/>
+  <!-- ear tufts -->
+  <ellipse cx="16" cy="22" rx="7" ry="8" fill="#ff7a18"/>
+  <ellipse cx="48" cy="22" rx="7" ry="8" fill="#ff7a18"/>
+  <ellipse cx="16" cy="22" rx="3.5" ry="4" fill="#ff9b4a"/>
+  <ellipse cx="48" cy="22" rx="3.5" ry="4" fill="#ff9b4a"/>
+  <!-- eye patches -->
+  <ellipse cx="24.5" cy="32" rx="5.5" ry="6.5" fill="#1a120c"/>
+  <ellipse cx="39.5" cy="32" rx="5.5" ry="6.5" fill="#1a120c"/>
+  <!-- sleepy eyes -->
+  <path d="M21 32.5c1.2-1.4 3.2-1.4 4.4 0" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M36.5 32.5c1.2-1.4 3.2-1.4 4.4 0" stroke="#f5f5f5" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- nose -->
+  <ellipse cx="32" cy="39" rx="3.2" ry="2.4" fill="#1a120c"/>
+  <!-- smile -->
+  <path d="M28.5 43c2 1.6 5 1.6 7 0" stroke="#1a120c" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- claws hint -->
+  <path d="M14 46c2.5 3 5.5 4.5 8 5" stroke="#ff9b4a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M50 46c-2.5 3-5.5 4.5-8 5" stroke="#ff9b4a" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
