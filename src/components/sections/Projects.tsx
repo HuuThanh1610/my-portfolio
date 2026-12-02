@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { PROJECT_TECH_FILTERS, PROJECTS } from '@/constants'
 
 export default function Projects() {
@@ -56,8 +57,16 @@ export default function Projects() {
               <span className="absolute left-4 top-4 pill">{project.tags[0]}</span>
             </div>
             <div className="p-5">
-              <h3 className="display text-2xl uppercase tracking-tight group-hover:text-accent">
-                {project.name}
+              <h3 className="display text-2xl uppercase tracking-tight">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-white transition hover:text-accent"
+                >
+                  <span>{project.name}</span>
+                  <ArrowUpRight size={18} strokeWidth={2.4} className="shrink-0" />
+                </a>
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
               <div className="mt-4 flex flex-wrap gap-2">

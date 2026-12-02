@@ -83,18 +83,21 @@ export const PROJECTS = [
     description:
       'Software for a conversational product — service orchestration, auth, and structured APIs connecting clients to AI workflows.',
     tags: ['Java', 'React', 'PostgreSQL'],
+    url: 'https://github.com/GFA26SE22-HSMIBot/HSMIBot',
   },
   {
     name: 'Family Finance',
     description:
       'Application for household finance: accounts, transactions, permissions, and reporting across a clear domain model.',
     tags: ['React', 'PostgreSQL', 'Docker'],
+    url: 'https://github.com/HuuThanh1610/family-finance-platform',
   },
   {
     name: 'Service Foundations',
     description:
       'Shared engineering patterns for validation, error contracts, logging, and Dockerized deployment-ready services.',
     tags: ['Docker', 'Java', 'ROS2'],
+    url: 'https://github.com/Vuhayya/design_patterm_saga',
   },
 ]
 

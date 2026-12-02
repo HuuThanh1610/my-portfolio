@@ -7,12 +7,12 @@ import {
 } from 'react'
 import gsap from 'gsap'
 import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { FaJava } from 'react-icons/fa'
 import {
   SiDocker,
   SiGit,
   SiMongodb,
   SiNodedotjs,
-  SiOpenjdk,
   SiPostgresql,
   SiReact,
   SiRedis,
@@ -25,7 +25,7 @@ const TECH_ICONS: Record<
   (typeof TECH)[number],
   { Icon: ComponentType<{ size?: number; className?: string; style?: CSSProperties }>; color: string }
 > = {
-  Java: { Icon: SiOpenjdk, color: '#F89820' },
+  Java: { Icon: FaJava, color: '#F89820' },
   'Spring Boot': { Icon: SiSpringboot, color: '#6DB33F' },
   'Node.js': { Icon: SiNodedotjs, color: '#5FA04E' },
   TypeScript: { Icon: SiTypescript, color: '#3178C6' },
