@@ -17,6 +17,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const CELL = 16
 const GAP = 4
 const STRIDE = CELL + GAP
+const API = `https://github-contributions-api.jogruber.de/v4/${GITHUB.username}`
 
 function parseLocalDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -51,22 +52,16 @@ function monthLabelPositions(cells: (Day | null)[]) {
   return visible
 }
 
-async function fetchMeta() {
-  const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB.username}`)
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const data = (await res.json()) as ContributionPayload
-  const years = Object.keys(data.total)
+function yearsFromTotals(totals: Record<string, number>) {
+  return Object.keys(totals)
     .map(Number)
     .filter((y) => !Number.isNaN(y))
     .sort((a, b) => b - a)
-  return { years, totals: data.total }
 }
 
-async function fetchYear(year: number, signal?: AbortSignal) {
-  const res = await fetch(
-    `https://github-contributions-api.jogruber.de/v4/${GITHUB.username}?y=${year}`,
-    { signal },
-  )
+async function fetchContributions(signal?: AbortSignal): Promise<ContributionPayload> {
+  // cache-bust so browsers / CDN don't stick on stale contribution totals
+  const res = await fetch(`${API}?_=${Date.now()}`, { signal, cache: 'no-store' })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   return (await res.json()) as ContributionPayload
 }
@@ -76,51 +71,28 @@ export default function Contribution() {
   const [years, setYears] = useState<number[]>([])
   const [selectedYear, setSelectedYear] = useState<number>(currentYear)
   const [totals, setTotals] = useState<Record<string, number>>({})
-  const [days, setDays] = useState<Day[]>([])
-  const [ready, setReady] = useState(false)
+  const [allDays, setAllDays] = useState<Day[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    let cancelled = false
-
-    async function boot() {
-      try {
-        setLoading(true)
-        setError(false)
-        const meta = await fetchMeta()
-        if (cancelled) return
-        const list = meta.years.length ? meta.years : [currentYear]
-        const initial = list.includes(currentYear) ? currentYear : list[0]
-        setYears(list)
-        setTotals(meta.totals)
-        setSelectedYear(initial)
-        setReady(true)
-      } catch {
-        if (!cancelled) {
-          setError(true)
-          setLoading(false)
-        }
-      }
-    }
-
-    void boot()
-    return () => {
-      cancelled = true
-    }
-  }, [currentYear])
-
-  useEffect(() => {
-    if (!ready) return
     const controller = new AbortController()
 
-    async function loadYear() {
+    async function load() {
       try {
         setLoading(true)
         setError(false)
-        const data = await fetchYear(selectedYear, controller.signal)
-        setDays(data.contributions ?? [])
-        setTotals((prev) => ({ ...prev, ...data.total }))
+        const data = await fetchContributions(controller.signal)
+        const totalsMap = data.total ?? {}
+        const list = yearsFromTotals(totalsMap)
+        const yearList = list.length ? list : [currentYear]
+        const initial = yearList.includes(currentYear) ? currentYear : yearList[0]
+        const days = [...(data.contributions ?? [])].sort((a, b) => a.date.localeCompare(b.date))
+
+        setTotals(totalsMap)
+        setYears(yearList)
+        setAllDays(days)
+        setSelectedYear((prev) => (yearList.includes(prev) ? prev : initial))
         setLoading(false)
       } catch (err) {
         if ((err as Error).name === 'AbortError') return
@@ -129,10 +101,14 @@ export default function Contribution() {
       }
     }
 
-    void loadYear()
+    void load()
     return () => controller.abort()
-  }, [ready, selectedYear])
+  }, [currentYear])
 
+  const days = useMemo(
+    () => allDays.filter((d) => d.date.startsWith(`${selectedYear}-`)),
+    [allDays, selectedYear],
+  )
   const cells = useMemo(() => alignDays(days), [days])
   const monthLabels = useMemo(() => monthLabelPositions(cells), [cells])
   const weekCount = Math.ceil(cells.length / 7) || 0
@@ -155,13 +131,15 @@ export default function Contribution() {
           </div>
           <span className="pill">
             {error && 'Unavailable'}
-            {!error && `${total.toLocaleString()} contributions in ${selectedYear}`}
+            {!error && loading && allDays.length === 0 && 'Loading…'}
+            {!error && !(loading && allDays.length === 0) &&
+              `${total.toLocaleString()} contributions in ${selectedYear}`}
           </span>
         </div>
 
         <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-4">
           <div className="min-w-0 flex-1 overflow-x-auto">
-            {loading && days.length === 0 && !error && (
+            {loading && allDays.length === 0 && !error && (
               <div className="h-[148px] animate-pulse rounded-xl bg-white/5" />
             )}
 
